@@ -1,0 +1,14 @@
+{
+  "name": "heardfrom-attribution-lab",
+  "version": "1.0.0",
+  "description": "Fictional startup concept + live in-browser lab: reconcile post-purchase 'How did you hear about us?' surveys with click attribution to measure dark social (INR/AUD, optional on-device HF model, synthetic data).",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "smoke": "node scripts/smoke.mjs",
+    "start": "python3 -m http.server 8000"
+  },
+  "license": "MIT",
+  "author": "Yash Sarkar"
+}

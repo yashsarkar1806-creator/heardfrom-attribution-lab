@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HeardFrom Live Calibration Lab</title>
+  <meta name="description" content="Interactive attribution calibration lab: reconcile post-purchase surveys with click attribution, classify messy HDYHAU answers, simulate budget reallocation, audit survey bias and export executive readouts.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Cpath d='M8 9h16v10h-7l-5 4v-4H8z' fill='%23FBF9F5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script>window.dataLayer = window.dataLayer || [];</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="HeardFrom home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0F766E"/><path d="M8 9h16v10h-7l-5 4v-4H8z" fill="#FBF9F5"/><circle cx="12.5" cy="14" r="1.4" fill="#0F766E"/><circle cx="16" cy="14" r="1.4" fill="#0F766E"/><circle cx="19.5" cy="14" r="1.4" fill="#0F766E"/></svg>
+        HeardFrom <span class="small muted" style="font-family:var(--sans);font-weight:400">· Live Calibration Lab</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html">← Landing page</a>
+        <a href="BRIEF.md">Startup brief</a>
+        <a href="https://github.com/yashsarkar1806-creator/heardfrom-attribution-lab" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" style="padding-top:28px;padding-bottom:30px">
+    <p class="eyebrow">Interactive demo</p>
+    <h1 style="font-size:clamp(2rem,4vw,3rem)">Attribution Calibration Lab</h1>
+    <p class="notice" id="synthetic-notice"><strong>Synthetic data.</strong> Kora Rituals and Tidebreak Outdoor are fictional brands with made-up numbers and survey answers, for demonstration only. Your uploads stay in your browser.</p>
+
+    <div class="toolbar" style="margin-top:18px">
+      <label for="preset-select">Brand preset</label>
+      <select id="preset-select" style="width:auto;margin:0">
+        <option value="kora">Kora Rituals · India · ₹ INR (synthetic)</option>
+        <option value="tidebreak">Tidebreak Outdoor · Australia · A$ AUD (synthetic)</option>
+      </select>
+      <button type="button" class="btn secondary small" id="reset-preset">Reset preset</button>
+      <span class="small muted" id="preset-meta"></span>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Lab sections">
+      <button role="tab" id="tab-recon" aria-controls="panel-recon" aria-selected="true"><span class="n">1</span>Reconciliation &amp; Halo Lab</button>
+      <button role="tab" id="tab-classifier" aria-controls="panel-classifier" aria-selected="false" tabindex="-1"><span class="n">2</span>Free-Text HDYHAU Classifier</button>
+      <button role="tab" id="tab-budget" aria-controls="panel-budget" aria-selected="false" tabindex="-1"><span class="n">3</span>Budget Reallocation Simulator</button>
+      <button role="tab" id="tab-audit" aria-controls="panel-audit" aria-selected="false" tabindex="-1"><span class="n">4</span>Survey Bias Audit &amp; Checkout Snippet</button>
+      <button role="tab" id="tab-csv" aria-controls="panel-csv" aria-selected="false" tabindex="-1"><span class="n">5</span>CSV Import / Export &amp; Executive Readout</button>
+    </div>
+
+    <!-- TAB 1 -->
+    <section role="tabpanel" id="panel-recon" aria-labelledby="tab-recon" style="padding:0">
+      <div class="controls">
+        <div class="card"><label for="inp-orders">Monthly new-customer orders</label><input type="number" id="inp-orders" min="0" step="1"></div>
+        <div class="card"><label for="inp-rr">Survey response rate: <strong id="rr-val"></strong></label><input type="range" id="inp-rr" min="5" max="90" step="1"></div>
+        <div class="card"><label for="inp-aov">Average order value</label><input type="number" id="inp-aov" min="0" step="1"></div>
+        <div class="card"><label for="inp-margin">Contribution margin: <strong id="margin-val"></strong></label><input type="range" id="inp-margin" min="10" max="95" step="1"></div>
+        <div class="card"><label for="inp-target">Target CAC</label><input type="number" id="inp-target" min="0" step="1"></div>
+        <div class="card">
+          <label><input type="checkbox" id="inp-weight" checked> Segment non-response weighting</label>
+          <p class="hint" style="margin:6px 0 0">Reweights channel shares for new vs returning buyers and AOV tiers using tagged survey responses.</p>
+        </div>
+      </div>
+
+      <div class="stat-row" id="recon-stats" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:18px"></div>
+
+      <h2 style="font-size:1.5rem">Last-click vs true blended orders</h2>
+      <div class="legend"><span><i style="background:#14181F"></i>Last-click orders</span><span><i style="background:#0F766E"></i>Survey-adjusted (“true blended”) orders</span><span><i style="background:#9fd3cd"></i>Wilson 95% CI</span></div>
+      <div id="recon-chart"></div>
+
+      <h3 style="margin-top:26px">Editable channel table</h3>
+      <p class="small muted">Edit spend, click orders, click revenue or survey counts; everything recalculates. Survey counts come from the full survey export, not just the sample answers.</p>
+      <div class="table-wrap"><table id="channel-table"></table></div>
+
+      <h3 style="margin-top:26px">Channel results &amp; verdicts</h3>
+      <div class="table-wrap"><table id="results-table"></table></div>
+      <div id="recon-notes" class="small muted" style="margin-top:10px"></div>
+
+      <h3 style="margin-top:26px">Segment response &amp; weights</h3>
+      <div class="grid-2">
+        <div class="table-wrap"><table id="segment-table"></table></div>
+        <div class="table-wrap"><table id="tier-table"></table></div>
+      </div>
+      <div id="verdict-cards" class="grid-2" style="margin-top:22px"></div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section role="tabpanel" id="panel-classifier" aria-labelledby="tab-classifier" style="padding:0" hidden>
+      <div class="grid-2">
+        <div>
+          <h2 style="font-size:1.5rem">Classify messy “How did you hear about us?” answers</h2>
+          <p class="muted">Type one answer, or paste many (one per line). The default rule-based engine understands Hinglish and Australian colloquialisms and runs fully offline with zero downloads.</p>
+          <label for="clf-input">Survey answers</label>
+          <textarea id="clf-input" rows="8" spellcheck="false"></textarea>
+          <div class="toolbar" style="margin-top:10px">
+            <button type="button" class="btn" id="clf-run">Classify</button>
+            <button type="button" class="btn secondary" id="clf-samples">Load preset samples</button>
+            <button type="button" class="btn secondary" id="clf-clear">Clear</button>
+          </div>
+          <div class="card" style="margin-top:12px">
+            <label><input type="checkbox" id="hf-toggle"> Use optional on-device Hugging Face zero-shot model</label>
+            <p class="small muted" style="margin:6px 0">Loads <a href="https://huggingface.co/Xenova/mobilebert-uncased-mnli" target="_blank" rel="noopener">Xenova/mobilebert-uncased-mnli</a> (quantized ONNX, about 27 MB) via <a href="https://huggingface.co/docs/transformers.js" target="_blank" rel="noopener">Transformers.js</a> from the jsDelivr CDN. It runs in your browser and only steps in when the rules return “Unclassified” or low confidence. Off by default.</p>
+            <p class="small" id="hf-status" aria-live="polite">Model not loaded.</p>
+          </div>
+        </div>
+        <div>
+          <h3>Channel mix of classified answers</h3>
+          <div id="clf-summary"></div>
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-top:18px"><table id="clf-table"></table></div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section role="tabpanel" id="panel-budget" aria-labelledby="tab-budget" style="padding:0" hidden>
+      <h2 style="font-size:1.5rem">Budget reallocation simulator</h2>
+      <p class="muted">Baseline orders per channel are the survey-adjusted orders from Tab 1. Each paid channel follows a diminishing-returns curve: <code>orders = base × (spend / base spend) ^ β</code>. Organic channels (no baseline spend) keep their baseline and gain at most 25% from new spend.</p>
+      <div class="controls">
+        <div class="card"><label for="bud-beta">Diminishing-returns β: <strong id="beta-val">0.60</strong></label><input type="range" id="bud-beta" min="0.2" max="1" step="0.05" value="0.6"></div>
+        <div class="card"><label for="bud-shift">Suggested shift from “Reallocate” channels: <strong id="shift-val">20%</strong></label><input type="range" id="bud-shift" min="0" max="60" step="5" value="20"></div>
+        <div class="card"><label><input type="checkbox" id="bud-lock" checked> Lock total budget</label><p class="hint" style="margin:6px 0 0">Proposed spends are scaled proportionally so the total equals today's budget.</p></div>
+        <div class="card" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button type="button" class="btn" id="bud-suggest">Apply suggested shift</button>
+          <button type="button" class="btn secondary" id="bud-reset">Reset to current</button>
+        </div>
+      </div>
+      <div id="budget-sliders" class="card"></div>
+      <div class="stat-row" id="budget-stats" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:18px 0"></div>
+      <div id="budget-chart"></div>
+      <div class="table-wrap" style="margin-top:18px"><table id="budget-table"></table></div>
+      <p class="small muted" style="margin-top:10px">Illustrative model: curves assume survey-adjusted orders respond to spend with diminishing returns. Validate large shifts with geo holdouts or spend tests.</p>
+    </section>
+
+    <!-- TAB 4 -->
+    <section role="tabpanel" id="panel-audit" aria-labelledby="tab-audit" style="padding:0" hidden>
+      <h2 style="font-size:1.5rem">Survey design &amp; bias audit</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="checklist">
+            <div class="check-item"><div style="flex:1"><label for="au-rr">Response rate (%)</label><input type="number" id="au-rr" min="0" max="100" step="1"></div></div>
+            <div class="check-item"><div style="flex:1"><label for="au-other">“Other” write-in share (%)</label><input type="number" id="au-other" min="0" max="100" step="1"></div></div>
+            <div class="check-item"><input type="checkbox" id="au-rand"><label for="au-rand" style="font-weight:400">Option order is randomised per respondent</label></div>
+            <div class="check-item"><input type="checkbox" id="au-new"><label for="au-new" style="font-weight:400">Results filtered to new customers</label></div>
+            <div class="check-item"><input type="checkbox" id="au-dark"><label for="au-dark" style="font-weight:400">Explicit podcast / WhatsApp / community options</label></div>
+            <div class="check-item"><input type="checkbox" id="au-open"><label for="au-open" style="font-weight:400">Open-text follow-up enabled</label></div>
+            <div class="check-item"><input type="checkbox" id="au-required"><label for="au-required" style="font-weight:400">Answer is required (forced)</label></div>
+            <div class="check-item"><div style="flex:1"><label for="au-placement">Placement timing</label><select id="au-placement"></select></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex;gap:18px;align-items:center">
+            <div class="score-ring" id="au-score">—</div>
+            <div><div class="small muted">Survey quality score (0–100)</div><div id="au-grade" style="font-family:var(--serif);font-size:1.4rem"></div></div>
+          </div>
+          <div class="table-wrap" style="margin-top:12px"><table id="au-checks"></table></div>
+          <h3 style="margin-top:16px">Ranked fixes</h3>
+          <ol id="au-fixes" class="small"></ol>
+        </div>
+      </div>
+      <h3 style="margin-top:26px">Checkout survey snippet + GA4 dataLayer event</h3>
+      <div class="toolbar">
+        <label for="sn-platform">Platform</label>
+        <select id="sn-platform" style="width:auto;margin:0"><option value="shopify">Shopify thank-you / order status</option><option value="generic">Generic confirmation page</option></select>
+        <label><input type="checkbox" id="sn-rand" checked> Randomise options</label>
+        <button type="button" class="btn small" id="sn-copy">Copy snippet</button>
+      </div>
+      <pre id="sn-code" aria-label="Survey snippet"></pre>
+    </section>
+
+    <!-- TAB 5 -->
+    <section role="tabpanel" id="panel-csv" aria-labelledby="tab-csv" style="padding:0" hidden>
+      <h2 style="font-size:1.5rem">CSV import / export &amp; executive readout</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Channel click / spend table</h3>
+          <p class="small muted">Columns: <code>channel, spend, click_orders, click_revenue, survey_count</code>. Commas, tabs or semicolons accepted.</p>
+          <input type="file" id="csv-channel-file" accept=".csv,text/csv,text/plain">
+          <label for="csv-channel-text" style="display:block;margin-top:10px">Or paste CSV</label>
+          <textarea id="csv-channel-text" rows="7" spellcheck="false"></textarea>
+          <div class="toolbar" style="margin-top:8px">
+            <button type="button" class="btn small" id="csv-channel-apply">Import channel table</button>
+            <button type="button" class="btn secondary small" id="csv-channel-sample">Fill with preset CSV</button>
+          </div>
+          <p class="small" id="csv-channel-status" aria-live="polite"></p>
+        </div>
+        <div class="card">
+          <h3>Survey response log</h3>
+          <p class="small muted">Columns: <code>response_id, answer, segment, aov_tier, order_value</code>. Answers are classified automatically.</p>
+          <input type="file" id="csv-survey-file" accept=".csv,text/csv,text/plain">
+          <label for="csv-survey-text" style="display:block;margin-top:10px">Or paste CSV</label>
+          <textarea id="csv-survey-text" rows="7" spellcheck="false"></textarea>
+          <div class="toolbar" style="margin-top:8px">
+            <button type="button" class="btn small" id="csv-survey-apply">Import &amp; classify survey log</button>
+            <button type="button" class="btn secondary small" id="csv-survey-sample">Fill with preset samples</button>
+          </div>
+          <p class="small" id="csv-survey-status" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="toolbar" style="margin-top:20px">
+        <button type="button" class="btn" id="csv-download">Download calibrated CSV</button>
+        <button type="button" class="btn secondary" id="readout-copy">Copy executive readout</button>
+      </div>
+      <h3>Plain-English stakeholder readout</h3>
+      <pre id="readout" style="white-space:pre-wrap" aria-live="polite"></pre>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div><strong style="color:var(--ink)">HeardFrom</strong> · fictional startup concept · synthetic demo data · MIT License · by Yash Sarkar</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href="index.html">Landing page</a>
+        <a href="BRIEF.md">Startup brief</a>
+        <a href="#debug" data-debug-toggle aria-expanded="false" aria-controls="debug-drawer">Event debugger</a>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="src/demo.js"></script>
+</body>
+</html>

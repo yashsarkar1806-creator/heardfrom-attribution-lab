@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HeardFrom — Post-purchase attribution & dark-social calibration</title>
+  <meta name="description" content="HeardFrom is a fictional startup concept: reconcile post-purchase 'How did you hear about us?' surveys with click attribution to measure podcasts, creators, WhatsApp shares and word of mouth. INR and AUD.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Cpath d='M8 9h16v10h-7l-5 4v-4H8z' fill='%23FBF9F5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script>window.dataLayer = window.dataLayer || [];</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="HeardFrom home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0F766E"/><path d="M8 9h16v10h-7l-5 4v-4H8z" fill="#FBF9F5"/><circle cx="12.5" cy="14" r="1.4" fill="#0F766E"/><circle cx="16" cy="14" r="1.4" fill="#0F766E"/><circle cx="19.5" cy="14" r="1.4" fill="#0F766E"/></svg>
+        HeardFrom
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="BRIEF.md">Startup brief</a>
+        <a href="demo.html" class="btn small" data-track="nav_demo">Open Live Calibration Lab →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Post-purchase attribution for DTC &amp; tech growth teams</p>
+          <h1 id="hero-headline">Your customers remember where they found you. Your pixels don't.</h1>
+          <p class="lede" id="hero-sub">HeardFrom reconciles post-purchase “How did you hear about us?” answers with GA4, Meta and Google Ads click reports, so podcasts, creators, WhatsApp forwards, Reddit threads and word of mouth finally get credit.</p>
+          <div class="hero-cta">
+            <a class="btn" href="demo.html" data-track="hero_demo">Try the Live Calibration Lab</a>
+            <a class="btn secondary" href="#pilot" data-track="hero_pilot">Request a pilot</a>
+            <a class="btn secondary" href="BRIEF.md" data-track="hero_brief">Read the startup brief</a>
+          </div>
+          <div class="variant-switch" role="group" aria-label="Headline variant">
+            <span style="padding:6px 10px;color:var(--muted)">Headline test</span>
+            <button type="button" data-variant="a" aria-pressed="true">A</button>
+            <button type="button" data-variant="b" aria-pressed="false">B</button>
+          </div>
+          <div class="trust">
+            <span>INR &amp; AUD pricing</span>
+            <span>Hinglish &amp; Aussie free-text aware</span>
+            <span>Runs in your browser</span>
+          </div>
+        </div>
+
+        <div class="widget" id="halo-widget" aria-labelledby="widget-title">
+          <div class="widget-row">
+            <h3 id="widget-title">Dark-Social Halo preview</h3>
+            <div class="seg" role="group" aria-label="Preset brand">
+              <button type="button" data-preset="kora" aria-pressed="true">Kora ₹</button>
+              <button type="button" data-preset="tidebreak" aria-pressed="false">Tidebreak A$</button>
+            </div>
+          </div>
+          <p class="muted small" id="widget-preset-label">SYNTHETIC · Fictional Indian DTC skincare &amp; haircare brand</p>
+          <div id="widget-chart"></div>
+          <label class="range-label" for="widget-rr">Survey response rate: <strong id="widget-rr-val">34%</strong></label>
+          <input type="range" id="widget-rr" min="10" max="80" step="1" value="34">
+          <div class="stat-row">
+            <div class="stat"><div class="v" id="widget-dark-survey">—</div><div class="k">Dark social · surveys</div></div>
+            <div class="stat"><div class="v" id="widget-dark-click">—</div><div class="k">Dark social · clicks</div></div>
+            <div class="stat"><div class="v" id="widget-undercredit" style="color:var(--amber)">—</div><div class="k">Under-credited by</div></div>
+          </div>
+          <p class="small" id="widget-note" style="margin:12px 0 0"></p>
+          <p style="margin:12px 0 0"><a href="demo.html" data-track="widget_demo">Explore every channel in the lab →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem">
+      <div class="wrap">
+        <p class="eyebrow">The problem</p>
+        <h2>Click reports reward the channels that close, not the ones that create.</h2>
+        <div class="grid-3" style="margin-top:24px">
+          <div class="card"><div class="num">01</div><h3>Dark social is invisible</h3><p class="muted">Podcasts, YouTube creators, Reddit threads, WhatsApp forwards and friends talking at dinner rarely carry a clickable, trackable link. GA4 and ad platforms log the later branded search instead.</p></div>
+          <div class="card"><div class="num">02</div><h3>Capture channels look like heroes</h3><p class="muted">Branded search and retargeting collect demand that other channels created, so last-click ROAS makes them look cheap and scalable.</p></div>
+          <div class="card"><div class="num">03</div><h3>Raw surveys are noisy</h3><p class="muted">“How did you hear about us?” captures self-reported discovery, but partial response rates, non-response bias, messy free text (“bro shared reel on whatsapp”) and multi-touch journeys make raw counts hard to trust.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="alt">
+      <div class="wrap">
+        <p class="eyebrow">How HeardFrom works</p>
+        <h2>From messy answers to a budget decision.</h2>
+        <div class="grid-3" style="margin-top:24px">
+          <div class="card"><h3>1. Classify</h3><p class="muted">Map open-text answers to canonical channels with confidence scores, and split multi-touch journeys into a discovery channel and a last-click capture channel.</p></div>
+          <div class="card"><h3>2. Reconcile</h3><p class="muted">Scale survey shares to all new orders, add Wilson 95% confidence intervals, correct for segment non-response, and compute a Dark-Social Halo Multiplier per channel.</p></div>
+          <div class="card"><h3>3. Reallocate</h3><p class="muted">Compare click CAC with true CAC, get Scale / Hold / Reallocate / Audit verdicts, and simulate budget shifts with diminishing-returns curves.</p></div>
+        </div>
+        <div class="card" style="margin-top:24px">
+          <h3>Messy answers, canonical channels</h3>
+          <ul class="pill-list" id="sample-pills"></ul>
+          <p class="small muted" style="margin:0">Examples from the synthetic presets. <a href="demo.html#classifier">Test your own in the classifier →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <div class="pricing-head">
+          <div>
+            <p class="eyebrow">Pricing</p>
+            <h2>Simple plans for growing brands</h2>
+            <p class="muted" style="margin:0">Concept pricing for a fictional startup. No payments are taken on this site.</p>
+          </div>
+          <div class="seg" role="group" aria-label="Currency">
+            <button type="button" data-currency="INR" aria-pressed="true">₹ INR · India</button>
+            <button type="button" data-currency="AUD" aria-pressed="false">A$ AUD · Australia</button>
+          </div>
+        </div>
+        <div class="grid-3" id="pricing-grid"></div>
+      </div>
+    </section>
+
+    <section id="pilot" class="alt">
+      <div class="wrap grid-2">
+        <div>
+          <p class="eyebrow">Pilot programme</p>
+          <h2>Calibrate one month of orders with us.</h2>
+          <p class="lede">Tell us about your store and we'll show how a pilot would work. This form is a demo: it scores the lead in your browser and does not send or store anything.</p>
+          <div class="card">
+            <h3>What a pilot includes</h3>
+            <ul>
+              <li>Survey design audit and checkout snippet</li>
+              <li>Free-text answer classification (Hinglish / Aussie English)</li>
+              <li>Channel-level halo multipliers and CAC comparison</li>
+              <li>Budget reallocation scenario and stakeholder readout</li>
+            </ul>
+          </div>
+        </div>
+        <form class="card" id="pilot-form" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="f-name">Name</label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="f-email">Work email</label><input type="email" id="f-email" name="email" autocomplete="email" required></div>
+            <div class="field"><label for="f-market">Market</label>
+              <select id="f-market" name="market"><option value="india">India</option><option value="australia">Australia</option><option value="other">Other</option></select></div>
+            <div class="field"><label for="f-role">Your role</label>
+              <select id="f-role" name="role"><option value="founder">Founder</option><option value="growth">Growth / marketing lead</option><option value="performance">Performance marketer</option><option value="analytics">Analytics</option><option value="agency">Agency</option><option value="other">Other</option></select></div>
+            <div class="field"><label for="f-orders">Monthly orders</label>
+              <select id="f-orders" name="orders"><option value="<1k">Under 1,000</option><option value="1k-5k" selected>1,000 – 5,000</option><option value="5k-20k">5,000 – 20,000</option><option value="20k+">20,000+</option></select></div>
+            <div class="field"><label for="f-spend">Monthly paid media spend</label>
+              <select id="f-spend" name="spend"></select></div>
+            <div class="field"><label for="f-survey">Post-purchase survey today?</label>
+              <select id="f-survey" name="hasSurvey"><option value="yes">Yes, we run one</option><option value="planned">Planning one</option><option value="no">No</option></select></div>
+          </div>
+          <fieldset style="border:0;padding:0;margin:0 0 12px">
+            <legend style="font-weight:600;font-size:.92rem">Hard-to-track channels you invest in</legend>
+            <label style="font-weight:400;margin-right:12px"><input type="checkbox" name="dark" value="podcast"> Podcasts</label>
+            <label style="font-weight:400;margin-right:12px"><input type="checkbox" name="dark" value="creators"> Creators / YouTube</label>
+            <label style="font-weight:400;margin-right:12px"><input type="checkbox" name="dark" value="community"> Communities / Reddit</label>
+            <label style="font-weight:400"><input type="checkbox" name="dark" value="messaging"> WhatsApp / messaging</label>
+          </fieldset>
+          <p class="hint" id="utm-hint">UTM parameters from your link will be attached to the lead event.</p>
+          <button class="btn" type="submit">Score my pilot request</button>
+          <div class="result-box" id="pilot-result" hidden aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <strong style="color:var(--ink)">HeardFrom</strong> · fictional startup concept and portfolio demo by Yash Sarkar.<br>
+        All brands, numbers and survey answers are synthetic. Not affiliated with GA4, Meta, Fairing, KnoCommerce, Northbeam or Triple Whale.
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+        <a href="demo.html">Live Calibration Lab</a>
+        <a href="BRIEF.md">Startup brief</a>
+        <a href="https://github.com/yashsarkar1806-creator/heardfrom-attribution-lab" rel="noopener">GitHub</a>
+        <a href="#debug" data-debug-toggle aria-expanded="false" aria-controls="debug-drawer">Event debugger</a>
+        <span>MIT License</span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="src/landing.js"></script>
+</body>
+</html>
